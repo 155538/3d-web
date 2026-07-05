@@ -1,65 +1,223 @@
-import Image from "next/image";
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import dynamic from "next/dynamic";
+import { motion } from "framer-motion";
+import { ArrowRight, Sparkles, Zap, ShieldCheck } from "lucide-react";
+import PageWrapper from "@/components/PageWrapper";
+import InteractiveHoverButton from "@/components/InteractiveHoverButton";
+import Vortex from "@/components/Vortex";
+
+// Dynamically import Canvas component to prevent SSR compilation errors
+const SplineScene = dynamic(() => import("@/components/SplineScene"), {
+  ssr: false,
+  loading: () => (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+        height: "450px",
+        color: "var(--text-muted)",
+        fontSize: "0.95rem",
+        fontFamily: "var(--font-title)",
+        letterSpacing: "0.05em",
+        background: "rgba(255, 255, 255, 0.02)",
+        borderRadius: "12px",
+        border: "1px solid rgba(255, 255, 255, 0.05)",
+      }}
+    >
+      LOADING 3D SPLINE SCENE...
+    </div>
+  ),
+});
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <PageWrapper>
+      {/* Hero Section */}
+      <section className="container hero-section">
+        <motion.div
+          className="hero-content"
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          <div className="hero-tag">
+            <Sparkles size={14} /> Immersive Digital Agency
+          </div>
+          <h1 className="hero-title">
+            Future-Proofing Your <br />
+            <span className="gradient-text">Digital Presence</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="hero-desc">
+            We build state-of-the-art interactive 3D web solutions, merging cutting-edge WebGL technology with premium next-gen software engineering to elevate your brand.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <div className="hero-actions" style={{ alignItems: "center" }}>
+            <Link href="/services" style={{ display: "inline-flex" }}>
+              <InteractiveHoverButton text="Explore Services" wide />
+            </Link>
+            <Link href="/contact" style={{ display: "inline-flex" }}>
+              <InteractiveHoverButton text="Get in Touch" />
+            </Link>
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="hero-canvas"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.4 }}
+          style={{ width: "100%" }}
+        >
+          <SplineScene
+            title=""
+            subtitle=""
+            height="lg"
+          />
+        </motion.div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="stats-section">
+        <div className="container stats-grid">
+          <motion.div
+            className="stat-item"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <span className="stat-number">99%</span>
+            <span className="stat-label">Client Satisfaction</span>
+          </motion.div>
+          <motion.div
+            className="stat-item"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Documentation
-          </a>
+            <span className="stat-number">150+</span>
+            <span className="stat-label">Websites Delivered</span>
+          </motion.div>
+          <motion.div
+            className="stat-item"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
+            <span className="stat-number">4.9★</span>
+            <span className="stat-label">Rating on Clutch</span>
+          </motion.div>
+          <motion.div
+            className="stat-item"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
+            <span className="stat-number">10x</span>
+            <span className="stat-label">Performance Boost</span>
+          </motion.div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Pitch / Highlights Section */}
+      <section className="pitch-section">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-tag">Why Choose Us</span>
+            <h2 className="section-title">Elevating the Web Experience</h2>
+            <p>We combine visual brilliance with high performance to make your brand stand out.</p>
+          </div>
+
+          <div className="pitch-grid">
+            <motion.div
+              className="pitch-card glass-panel"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              whileHover={{ y: -6 }}
+            >
+              <div className="pitch-icon-wrapper">
+                <Sparkles size={20} />
+              </div>
+              <h3 className="pitch-card-title">Interactive 3D Visuals</h3>
+              <p>
+                We capture your audience's attention instantly using lightweight, responsive, and stunning WebGL 3D elements.
+              </p>
+            </motion.div>
+
+            <motion.div
+              className="pitch-card glass-panel"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              whileHover={{ y: -6 }}
+            >
+              <div className="pitch-icon-wrapper">
+                <Zap size={20} />
+              </div>
+              <h3 className="pitch-card-title">Blazing Fast Speeds</h3>
+              <p>
+                We optimize load times with static site generation, server-side caching, and image compression for instant page speeds.
+              </p>
+            </motion.div>
+
+            <motion.div
+              className="pitch-card glass-panel"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              whileHover={{ y: -6 }}
+            >
+              <div className="pitch-icon-wrapper">
+                <ShieldCheck size={20} />
+              </div>
+              <h3 className="pitch-card-title">Robust Scalability</h3>
+              <p>
+                We build on modern structures like Next.js, allowing your website to seamlessly scale as your agency grows.
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Vortex CTA Section */}
+      <section style={{ padding: "40px 0 100px 0" }}>
+        <div className="container">
+          <div className="glass-panel" style={{ overflow: "hidden", height: "400px", borderRadius: "24px", position: "relative" }}>
+            <Vortex
+              particleCount={400}
+              baseHue={200}
+              backgroundColor="#030014"
+              className="flex size-full flex-col items-center justify-center px-6"
+            >
+              <h2 className="section-title gradient-text" style={{ fontSize: "2.8rem", textAlign: "center", marginBottom: "16px" }}>
+                Ready to build something epic?
+              </h2>
+              <p style={{ textAlign: "center", maxWidth: "550px", marginBottom: "30px", fontSize: "1.05rem" }}>
+                We translate your custom design concepts into highly interactive, responsive, and performance-optimized 3D websites.
+              </p>
+              <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", justifyContent: "center" }}>
+                <Link href="/contact">
+                  <InteractiveHoverButton text="Get Started" wide />
+                </Link>
+                <Link href="/portfolio">
+                  <InteractiveHoverButton text="Explore Works" />
+                </Link>
+              </div>
+            </Vortex>
+          </div>
+        </div>
+      </section>
+    </PageWrapper>
   );
 }
